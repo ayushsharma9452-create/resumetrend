@@ -58,7 +58,13 @@ footer{text-align:center;color:#8791a3;font-size:11px;padding:24px}
         <div class="field"><label for="city">City, Country</label><input id="city" placeholder="Shahjahanpur, India"></div>
         <div class="field"><label for="linkedin">LinkedIn / Portfolio</label><input id="linkedin" placeholder="linkedin.com/in/yourname"></div>
       </div>
-      <div class="section-title">Professional summary</div>
+      <div class="section-title">What job are you applying for?</div>
+<div class="field"><label for="targetRole">Target job title *</label><input id="targetRole" placeholder="e.g. Accountant, Data Entry Operator, Sales Executive"></div>
+<div class="two"><div class="field"><label for="careerLevel">Experience level</label><select id="careerLevel"><option>Fresher</option><option>Experienced</option><option>Career changer</option></select></div><div class="field"><label for="yearsExperience">Relevant experience (optional)</label><input id="yearsExperience" placeholder="e.g. 2 years"></div></div>
+<div class="field"><label for="jobKeywords">Your real skills (optional)</label><input id="jobKeywords" placeholder="e.g. Tally, Excel, customer handling"></div>
+<div class="actions"><button type="button" onclick="generateResumeContent()">✨ Build my resume content</button></div>
+<p class="hint">Review and edit suggestions so they accurately describe your real abilities and experience.</p>
+<div class="section-title">Professional summary</div>
       <div class="field"><label for="summary">About you</label><textarea id="summary" placeholder="Write 2–4 lines about your strengths, experience and career goal."></textarea></div>
       <div class="section-title">Work experience</div>
       <div class="field"><label for="job">Job title and company</label><input id="job" placeholder="e.g. Customer Support Intern — ABC Ltd."></div>
@@ -99,7 +105,7 @@ footer{text-align:center;color:#8791a3;font-size:11px;padding:24px}
 </main>
 <footer>© <span id="year"></span> ResumeTrend · Resume details stay in this browser in this starter version.</footer>
 <script>
-const fields=['name','role','email','phone','city','linkedin','summary','job','jobdates','joblocation','duties','degree','school','edudates','skills','certs'];
+const fields=['name','role','email','phone','city','linkedin','targetRole','careerLevel','yearsExperience','jobKeywords','summary','job','jobdates','joblocation','duties','degree','school','edudates','skills','certs'];
 const val=id=>document.getElementById(id).value.trim();
 const set=(id,text)=>document.getElementById(id).textContent=text;
 function update(){
@@ -122,6 +128,9 @@ function update(){
  document.getElementById('p-skills-wrap').style.display=val('skills')?'':'none';
  document.getElementById('p-certs-wrap').style.display=val('certs')?'':'none';
 }
+
+const roleLibrary=[{keys:['accountant','accounts assistant','bookkeeper'],name:'Accountant',summary:'Detail-oriented candidate seeking an Accountant role. Interested in accurate financial records, invoices, reconciliations and reporting.',skills:['Basic accounting','Bookkeeping','Invoice processing','Bank reconciliation','MS Excel'],tasks:['Organise financial records.','Assist with invoice checks.','Use spreadsheets for routine reports.']},{keys:['data entry','computer operator','back office','office assistant'],name:'Data Entry Operator',summary:'Organised candidate seeking a Data Entry role, focused on accurate records, spreadsheets and documentation.',skills:['Data entry','MS Excel','Typing','Document formatting','Record management'],tasks:['Enter and check information.','Organise digital files.','Update spreadsheets accurately.']},{keys:['customer support','customer service','help desk','service desk'],name:'Customer Support Executive',summary:'Customer-focused candidate seeking a Customer Support role, interested in clear communication, query handling and timely resolutions.',skills:['Communication','Email etiquette','Query handling','Problem solving','Active listening'],tasks:['Respond to customer questions.','Record queries and follow up.','Escalate complex concerns appropriately.']},{keys:['sales','business development'],name:'Sales Executive',summary:'Motivated candidate seeking a Sales role, interested in understanding customer needs and maintaining customer relationships.',skills:['Customer engagement','Product presentation','Communication','Lead follow-up','Teamwork'],tasks:['Explain products or services.','Follow up on enquiries.','Work towards team objectives.']},{keys:['web developer','frontend developer','developer'],name:'Web Developer',summary:'Entry-level web development candidate seeking a role building responsive websites and applying front-end skills.',skills:['HTML','CSS','JavaScript','Responsive design','Debugging'],tasks:['Create and update web pages.','Test layouts and fix UI issues.','Organise code and project changes.']}];
+function generateResumeContent(){const role=(document.getElementById('targetRole').value||'').trim().toLowerCase();if(!role){alert('Please enter the job title.');return;}const p=roleLibrary.find(x=>x.keys.some(k=>role.includes(k))),level=document.getElementById('careerLevel').value,years=document.getElementById('yearsExperience').value,custom=document.getElementById('jobKeywords').value.split(',').map(x=>x.trim()).filter(Boolean),title=p?p.name:document.getElementById('targetRole').value;let summary=p?p.summary:`Motivated ${level.toLowerCase()} candidate seeking a ${title} role. Highlight relevant strengths, practical projects and willingness to learn.`;if(level==='Experienced'&&years)summary+=` Brings ${years} of relevant experience.`;if(level==='Career changer')summary+=' Brings transferable skills and a commitment to learning.';document.getElementById('summary').value=summary;document.getElementById('role').value=title;document.getElementById('job').value=level==='Fresher'?'Relevant projects / training — '+title:'Relevant experience — '+title;document.getElementById('duties').value=p?p.tasks.join('\n'):'Add real tasks or achievements from work, studies, internships or projects.';document.getElementById('skills').value=[...new Set([...(p?p.skills:['Communication','Problem solving','Time management']),...custom])].join(', ');update();document.getElementById('summary').scrollIntoView({behavior:'smooth',block:'center'});}
 fields.forEach(id=>document.getElementById(id).addEventListener('input',update));
 function downloadPDF(){
  if(!val('name')){alert('Please enter your full name first.');document.getElementById('name').focus();return;}
